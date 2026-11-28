@@ -260,6 +260,30 @@ section{scroll-margin-top:84px}
 .cta h2 .gold{color:var(--gold)}
 .cta p{margin-top:20px;color:rgba(247,232,212,.8);font-size:1.1rem;max-width:56ch}
 .cta .btn{margin-top:30px;font-size:1.08rem;padding:17px 32px}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cta-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.cta-actions .btn{margin-top:0}
+.enquiry-card{
+  background:var(--paper);color:var(--ink);
+  border:1px solid rgba(217,180,91,.65);border-radius:24px;
+  padding:34px 32px;box-shadow:0 24px 54px rgba(0,0,0,.32);
+}
+.enquiry-card h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.7rem;line-height:1.05}
+.enquiry-card .form-intro{margin-top:10px;color:rgba(20,18,16,.72);font-size:.99rem}
+.preview-form{margin-top:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:8px}
+.field input,.field select,.field textarea{
+  width:100%;padding:14px 16px;border:1px solid #d8c9a3;border-radius:12px;
+  background:#fff;color:var(--ink);font:inherit;font-size:1rem;
+}
+.field textarea{min-height:104px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:var(--gold-deep)}
+.form-submit{width:100%;margin-top:4px;border:none;cursor:pointer}
+.enquiry-card .form-note{margin-top:14px;color:rgba(20,18,16,.62);font-size:.9rem;line-height:1.5}
+@media (max-width:960px){.cta-grid{grid-template-columns:1fr;gap:34px}}
+@media (max-width:640px){.enquiry-card{padding:28px 22px}.form-grid{grid-template-columns:1fr;gap:0}}
 
 footer{background:#0e0d0b;color:rgba(247,232,212,.6);padding:26px 0;font-size:.92rem}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -684,10 +708,76 @@ footer{background:#0e0d0b;color:rgba(247,232,212,.6);padding:26px 0;font-size:.9
 
 <!-- ============ FINAL CTA ============ -->
 <section class="section cta" id="contact">
-  <div class="wrap">
-    <h2 class="reveal">Start Your<br><span class="gold">Page.</span></h2>
-    <p class="reveal">DM me on Instagram or Facebook &mdash; or email or call me. I&rsquo;ll reply with clear next steps &mdash; and a free preview of your page before you commit to anything.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px"><a class="btn btn-wa reveal" href="https://www.instagram.com/yiyegaoding/" target="_blank" rel="noopener" style="margin-top:0">DM on Instagram</a><a class="btn btn-fb reveal" href="https://m.me/yiyegaoding" target="_blank" rel="noopener" style="margin-top:0">DM on Facebook</a><a class="btn btn-gold reveal" href="mailto:milowd0717@gmail.com" style="margin-top:0">Email me</a><a class="btn btn-outline reveal" href="tel:+601137535820" style="margin-top:0">Call +60 11-3753 5820</a></div>
+  <div class="wrap cta-grid">
+    <div>
+      <h2 class="reveal">Start Your<br><span class="gold">Page.</span></h2>
+      <p class="reveal">Tell me about your business and I&rsquo;ll reply with clear next steps &mdash; and a free preview of your page before you commit to anything.</p>
+      <div class="cta-actions">
+        <a class="btn btn-wa reveal" href="https://www.instagram.com/yiyegaoding/" target="_blank" rel="noopener">DM on Instagram</a>
+        <a class="btn btn-fb reveal" href="https://m.me/yiyegaoding" target="_blank" rel="noopener">DM on Facebook</a>
+        <a class="btn btn-gold reveal" href="mailto:milowd0717@gmail.com">Email me</a>
+        <a class="btn btn-outline reveal" href="tel:+601137535820">Call +60 11-3753 5820</a>
+      </div>
+    </div>
+    <div class="enquiry-card reveal">
+      <h3>Request a Free Preview</h3>
+      <p class="form-intro">Fill this in and I&rsquo;ll know what to prepare for your business.</p>
+      <form class="preview-form" id="preview-form">
+        <div class="field">
+          <label for="full-name">Full Name</label>
+          <input id="full-name" name="fullName" type="text" placeholder="e.g. Alex Tan" autocomplete="name" required>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="phone">Phone / WhatsApp</label>
+            <input id="phone" name="phone" type="tel" placeholder="e.g. 012-345 6789" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="email">Email (Optional)</label>
+            <input id="email" name="email" type="email" placeholder="e.g. alex@email.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="business-type">Business Type</label>
+            <select id="business-type" name="businessType" required>
+              <option value="">Select your business</option>
+              <option>Renovation / Contractor</option>
+              <option>Cafe / Restaurant</option>
+              <option>Salon / Beauty</option>
+              <option>Clinic / Dental</option>
+              <option>Coach / Course</option>
+              <option>Other Small Business</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="need">What Do You Need?</label>
+            <select id="need" name="need" required>
+              <option value="">Select one</option>
+              <option>Free homepage preview</option>
+              <option>New one-page website</option>
+              <option>Redesign my existing page</option>
+              <option>Booking / enquiry page</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="contact-time">Preferred Contact Time</label>
+          <select id="contact-time" name="contactTime">
+            <option>Anytime</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message (Optional)</label>
+          <textarea id="message" name="message" placeholder="Tell me what your business sells, or paste your current page link."></textarea>
+        </div>
+        <button class="btn btn-gold form-submit" type="submit">Request My Free Preview</button>
+        <p class="form-note">Submitting opens WhatsApp with your details filled in. Just press send.</p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -717,6 +807,27 @@ footer{background:#0e0d0b;color:rgba(247,232,212,.6);padding:26px 0;font-size:.9
   document.querySelectorAll('.nav-links a').forEach(function (a) {
     a.addEventListener('click', function () { if (toggle) toggle.checked = false; });
   });
+  // Enquiry form: open WhatsApp with the visitor's details pre-filled.
+  var form = document.getElementById('preview-form');
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var data = new FormData(form);
+      var lines = [
+        'Hi King Takumi, I want a free preview.',
+        '',
+        'Name: ' + (data.get('fullName') || ''),
+        'Phone / WhatsApp: ' + (data.get('phone') || ''),
+        'Email: ' + (data.get('email') || '-'),
+        'Business type: ' + (data.get('businessType') || ''),
+        'I need: ' + (data.get('need') || ''),
+        'Preferred contact time: ' + (data.get('contactTime') || 'Anytime'),
+        'Message: ' + (data.get('message') || '-')
+      ];
+      var url = 'https://wa.me/601137535820?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener');
+    });
+  }
 })();
 </script>
 </body>
