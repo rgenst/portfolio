@@ -417,6 +417,25 @@
       .wa-float svg{width:30px;height:30px;fill:#fff}
       .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+      /* ---------- demo watermark ---------- */
+      .watermark{
+        position:fixed;inset:-60px;z-index:999;pointer-events:none;
+        display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;
+        overflow:hidden;
+      }
+      .watermark span{
+        flex:none;width:360px;height:210px;display:grid;place-items:center;
+      }
+      .watermark b{
+        transform:rotate(-24deg);text-align:center;font-weight:500;
+        font-family:var(--serif-zh);font-size:21px;letter-spacing:.3em;line-height:1.5;
+        color:rgba(74,53,36,.10);white-space:nowrap;
+      }
+      .watermark b small{
+        display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.42em;
+        font-weight:400;
+      }
+
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
         .gal img{transition:none}
@@ -457,6 +476,16 @@
     </style>
   </head>
   <body>
+    <div class="watermark" id="watermark" aria-hidden="true"></div>
+    <script>
+      (function(){
+        var wm=document.getElementById('watermark');
+        if(!wm)return;
+        var html='';
+        for(var i=0;i<90;i++){html+='<span><b>示范页<small>DEMO · JIANGXIN RENOVATION</small></b></span>';}
+        wm.innerHTML=html;
+      })();
+    </script>
     <header>
       <div class="header-in">
         <a class="brand" href="#top" aria-label="匠心装修 JIANGXIN RENOVATION">
