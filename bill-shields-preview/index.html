@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Bill Shields Roofing — Tampa Roofing Since 1950</title>
+<style>
+  :root{
+    --navy:#12263a; --navy2:#1b3a57; --copper:#c07a3e; --copper-d:#a3642c;
+    --paper:#f7f3ec; --ink:#1d2733; --muted:#5b6a78; --line:#e3d9c8; --white:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  .sans{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+  .preview-badge{position:fixed;bottom:70px;right:14px;z-index:50;background:var(--copper);color:#fff;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;padding:7px 14px;border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{background:#fff;border-radius:4px;padding:5px 8px;height:52px;width:auto}
+  .brand .bname{font-size:20px;font-weight:700;letter-spacing:.4px}
+  .brand .btag{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:2px;color:#cdbb9a;text-transform:uppercase}
+  .hcall{font-family:'Segoe UI',Helvetica,Arial,sans-serif;background:var(--copper);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:3px;font-size:15px;white-space:nowrap}
+  .hcall:hover{background:var(--copper-d)}
+  .hero{position:relative;background:var(--navy)}
+  .hero img{width:100%;height:520px;object-fit:cover;display:block;opacity:.55}
+  .hero-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff}
+  .hero .kicker{font-family:'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:3px;font-size:12px;text-transform:uppercase;color:#e8d9bd;margin-bottom:14px}
+  .hero h1{font-size:46px;line-height:1.15;max-width:820px;font-weight:700}
+  .hero p{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;max-width:640px;margin:16px 0 26px;color:#eef2f6}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:3px;font-size:16px}
+  .btn-main{background:var(--copper);color:#fff}
+  .btn-main:hover{background:var(--copper-d)}
+  .btn-ghost{border:2px solid #fff;color:#fff}
+  .trust{background:var(--navy2);color:#fff;display:flex;justify-content:center;gap:0;flex-wrap:wrap}
+  .trust div{font-family:'Segoe UI',Helvetica,Arial,sans-serif;text-align:center;padding:18px 30px;border-right:1px solid rgba(255,255,255,.15)}
+  .trust div:last-child{border-right:none}
+  .trust b{display:block;font-size:20px;color:#e8d9bd}
+  .trust span{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#c7d3df}
+  section{max-width:1080px;margin:0 auto;padding:64px 20px}
+  h2{font-size:32px;color:var(--navy);margin-bottom:10px}
+  .rule{width:64px;height:4px;background:var(--copper);margin-bottom:22px}
+  .lead{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);font-size:16px;max-width:720px;margin-bottom:30px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--copper);padding:26px 22px;border-radius:4px}
+  .card h3{font-size:20px;color:var(--navy);margin-bottom:10px}
+  .card p{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:14.5px;color:var(--muted)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+  .split img{width:100%;height:340px;object-fit:cover;border-radius:4px;display:block}
+  .split p{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted);font-size:15.5px;margin-bottom:14px}
+  .checks{list-style:none;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px}
+  .checks li{padding:7px 0 7px 28px;position:relative}
+  .checks li:before{content:"✓";position:absolute;left:0;color:var(--copper);font-weight:700}
+  .reviews{background:var(--navy);color:#fff}
+  .reviews h2{color:#fff}
+  .reviews .lead{color:#c7d3df}
+  .rcards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .rcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);padding:26px;border-radius:4px}
+  .stars{color:#e8b34b;letter-spacing:3px;margin-bottom:12px}
+  .rcard p{font-size:16.5px;font-style:italic;margin-bottom:14px}
+  .rcard .who{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:#cdbb9a;letter-spacing:1px;text-transform:uppercase}
+  .contact{background:#fff;border:1px solid var(--line);border-radius:4px;padding:34px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px}
+  .contact h3{font-size:22px;color:var(--navy);margin-bottom:14px}
+  .contact p,.contact li{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;color:var(--muted)}
+  .contact ul{list-style:none}
+  .contact li{padding:5px 0}
+  .contact li b{color:var(--ink)}
+  form{display:flex;flex-direction:column;gap:12px}
+  label{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--navy)}
+  input,select,textarea{font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;padding:12px;border:1px solid #c9c2b2;border-radius:3px;background:#fff;width:100%}
+  button{font-family:'Segoe UI',Helvetica,Arial,sans-serif;background:var(--copper);color:#fff;border:none;font-weight:700;font-size:16px;padding:15px;border-radius:3px;cursor:pointer}
+  button:hover{background:var(--copper-d)}
+  footer{background:var(--navy);color:#c7d3df;text-align:center;padding:30px 20px;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:13.5px}
+  footer .credit{margin-top:10px;color:#8fa5ba;font-size:12px}
+  .sticky-call{display:none}
+  @media(max-width:820px){
+    .cards{grid-template-columns:1fr}
+    .split,.rcards,.contact{grid-template-columns:1fr}
+    .hero img{height:440px}
+    .hero h1{font-size:31px}
+    .trust div{padding:14px 10px;flex:1 1 42%}
+    .brand img{height:44px}
+    .hcall{display:none}
+    .sticky-call{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--copper);color:#fff;text-align:center;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:17px;padding:16px;text-decoration:none}
+    body{padding-bottom:56px}
+  }
+</style>
+</head>
+<body>
+<div class="preview-badge">PREVIEW</div>
+
+<header>
+  <div class="brand">
+    <img src="img/logo.png" alt="Bill Shields Roofing logo">
+    <div>
+      <div class="bname">Bill Shields Roofing</div>
+      <div class="btag">Established 1950 · Tampa, Florida</div>
+    </div>
+  </div>
+  <a class="hcall" href="tel:+18138397706">Call 813-839-7706</a>
+</header>
+
+<div class="hero">
+  <img src="img/photo-b.jpg" alt="Shingle roof on a Tampa home">
+  <div class="hero-in">
+    <div class="kicker">Three Generations · One Tampa Family</div>
+    <h1>A Roof Built to Outlast the Storm Season</h1>
+    <p>Residential and commercial roofing across Hillsborough, Pinellas and South Pasco counties — repairs, replacements and honest advice since 1950.</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="#request">Request Service</a>
+      <a class="btn btn-ghost" href="tel:+18138397706">Call 813-839-7706</a>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div><b>1950</b><span>Family owned since</span></div>
+  <div><b>3rd Generation</b><span>Shields family led</span></div>
+  <div><b>CCC056926</b><span>Florida license</span></div>
+  <div><b>Platinum</b><span>Owens Corning Preferred</span></div>
+</div>
+
+<section>
+  <h2>Roofing Services</h2>
+  <div class="rule"></div>
+  <p class="lead">From a targeted repair to a full replacement, every job starts with a straight assessment of what your roof actually needs.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Roof Repair</h3>
+      <p>Leaks, damaged shingles and problem areas fixed properly — including the wood underneath when it needs attention, not covered up.</p>
+    </div>
+    <div class="card">
+      <h3>Roof Replacement</h3>
+      <p>Complete tear-off and installation in shingle, tile, metal and flat systems for homes and commercial buildings.</p>
+    </div>
+    <div class="card">
+      <h3>Inspections &amp; Estimates</h3>
+      <p>Clear, written estimates and guidance through the process, so you can plan the work with confidence.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <img src="img/photo-c.jpg" alt="New shingle roof installation in progress">
+    <div>
+      <h2>Why Tampa Trusts the Shields Name</h2>
+      <div class="rule"></div>
+      <p>Bill Shields Roofing has served Tampa from East 7th Avenue in Ybor City for over seven decades. The company is now led by the third generation of the Shields family, and most of its work still arrives the old way — through neighbours and repeat customers.</p>
+      <ul class="checks">
+        <li>Licensed Florida roofing contractor — CCC056926</li>
+        <li>Owens Corning Platinum Preferred Contractor</li>
+        <li>Residential and commercial shingle, tile, flat and metal roofs</li>
+        <li>Serving Hillsborough, Pinellas and South Pasco counties</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="reviews">
+  <section>
+    <h2>What Customers Say</h2>
+    <div class="rule"></div>
+    <p class="lead">Highlights from reviews published by Bill Shields Roofing.</p>
+    <div class="rcards">
+      <div class="rcard">
+        <div class="stars">★★★★★</div>
+        <p>"It's always great when a contractor does what they say they are going to do… We had a metal roof installed and it looks great. The neighbors have already let us know they love it too."</p>
+        <div class="who">John S.</div>
+      </div>
+      <div class="rcard">
+        <div class="stars">★★★★★</div>
+        <p>"Two other contractors told me I needed a new roof. Bill Shields repaired mine and saved me thousands. Fast, efficient, honest."</p>
+        <div class="who">Rhonda B.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="request">
+  <h2>Request Service</h2>
+  <div class="rule"></div>
+  <p class="lead">Tell us what your roof needs and the team will get back to you during business hours.</p>
+  <div class="contact">
+    <div>
+      <h3>Bill Shields Roofing</h3>
+      <ul>
+        <li><b>Address:</b> 3502 East 7th Avenue, Tampa, FL 33605</li>
+        <li><b>Phone:</b> <a href="tel:+18138397706">813-839-7706</a></li>
+        <li><b>Email:</b> <a href="mailto:christina@billshieldsroofing.com">christina@billshieldsroofing.com</a></li>
+        <li><b>Hours:</b> Mon–Fri 7:00 AM–5:30 PM · Sat 8:00 AM–12:00 PM</li>
+        <li><b>License:</b> #CCC056926</li>
+      </ul>
+      <p style="margin-top:14px">Prefer to talk it through? Call the office and a member of the team will walk you through the next step.</p>
+    </div>
+    <form id="svcForm">
+      <div>
+        <label for="f-name">Your name</label>
+        <input id="f-name" type="text" placeholder="e.g. Maria Garcia">
+      </div>
+      <div>
+        <label for="f-service">What do you need?</label>
+        <select id="f-service">
+          <option>Roof repair</option>
+          <option>Roof replacement</option>
+          <option>Roof inspection / estimate</option>
+          <option>Not sure — please advise</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" rows="3" placeholder="Tell us about your roof…"></textarea>
+      </div>
+      <button type="submit">Send Request by Email</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  Bill Shields Roofing · 3502 East 7th Avenue, Tampa, FL 33605 · 813-839-7706 · License #CCC056926
+  <div class="credit">Preview concept designed by King Takumi — for review purposes only.</div>
+</footer>
+
+<a class="sticky-call" href="tel:+18138397706">Call 813-839-7706</a>
+
+<script>
+document.getElementById('svcForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('f-name').value.trim();
+  var svc = document.getElementById('f-service').value;
+  var msg = document.getElementById('f-msg').value.trim();
+  var body = 'Name: ' + name + '\nService needed: ' + svc + '\n\n' + msg;
+  window.location.href = 'mailto:christina@billshieldsroofing.com?subject=' + encodeURIComponent('Service Request — ' + svc) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
