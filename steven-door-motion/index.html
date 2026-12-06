@@ -1,57 +1,36 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Soar Door Motion Demo</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Soar Door Motion Demo V2</title>
 <style>
-:root{--bg:#090807;--panel:#171310;--gold:#d8b46a;--cream:#f7ead2;--muted:#cbbfa9;--line:rgba(216,180,106,.28)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -10%,#3a2a18 0,#090807 46%);color:var(--cream);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
-.badge{position:fixed;top:14px;right:14px;z-index:20;background:#d8b46a;color:#191207;font-weight:800;font-size:12px;padding:7px 10px;border-radius:999px}
-.hero{min-height:100svh;display:grid;place-items:center;padding:28px 18px 40px;position:relative}
-.door-stage{width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
-.copy h1{font-size:clamp(38px,7vw,76px);line-height:.95;margin:0 0 16px;letter-spacing:-.04em}.copy p{color:var(--muted);font-size:18px;line-height:1.55}.cta{display:inline-flex;margin-top:18px;background:var(--gold);color:#191207;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:999px}
-.door-wrap{perspective:1200px;display:grid;place-items:center}.door-frame{width:min(360px,78vw);aspect-ratio:3/5;border:1px solid var(--line);border-radius:22px;padding:12px;background:linear-gradient(145deg,#241a10,#0f0c09);box-shadow:0 30px 80px rgba(0,0,0,.55);position:relative;overflow:hidden}
-.door{position:absolute;inset:12px;border-radius:16px;overflow:hidden;transform-origin:left center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.door img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
-.door:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 48%,transparent 62%);transform:translateX(-120%)}
-.measure{position:absolute;inset:24px;border:1px dashed rgba(216,180,106,.75);border-radius:14px;opacity:0}.measure span{position:absolute;background:#090807;color:var(--gold);font-size:12px;padding:3px 7px;border-radius:99px}.measure .w{top:-10px;left:50%;transform:translateX(-50%)}.measure .h{right:-8px;top:50%;transform:rotate(90deg) translateX(-50%);transform-origin:right}
-section{padding:54px 18px}.wrap{max-width:1080px;margin:auto}h2{font-size:clamp(30px,5vw,52px);margin:0 0 12px;letter-spacing:-.03em}.sub{color:var(--muted);max-width:680px;line-height:1.6}
-.belt{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.03);padding:18px 0}.track{display:flex;gap:16px;width:max-content}.card{width:210px;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:.25s}.card:hover,.card.active{transform:translateY(-6px);border-color:var(--gold)}.card img{width:100%;height:260px;object-fit:cover;display:block}.card div{padding:12px;font-weight:700}.card small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
-.quote{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:24px;padding:22px}.panel img{width:100%;height:340px;object-fit:cover;border-radius:16px}label{display:block;margin:14px 0 7px;color:var(--muted);font-size:14px}select,input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0f0c09;color:var(--cream)}button{width:100%;margin-top:18px;border:0;border-radius:999px;padding:15px;background:var(--gold);font-weight:900;cursor:pointer}
-@media(max-width:760px){.door-stage,.quote{grid-template-columns:1fr}.copy{text-align:center}.cta{justify-content:center}.door-frame{width:min(300px,82vw)}}
-</style>
-</head>
-<body>
-<div class="badge">MOTION DEMO</div>
-<header class="hero">
-  <div class="door-stage">
-    <div class="copy">
-      <h1>Your front door opens the story.</h1>
-      <p>Pick a design, see the measure guide, then send one clean WhatsApp enquiry.</p>
-      <a class="cta" href="#designs">Choose a door</a>
-    </div>
-    <div class="door-wrap"><div class="door-frame"><div class="door" id="heroDoor"><img src="img/door-01.jpg" alt="Wooden door design"></div><div class="measure" id="measure"><span class="w">Width</span><span class="h">Height</span></div></div></div>
-  </div>
-</header>
-<section id="designs"><div class="wrap"><h2>Designs on the move</h2><p class="sub">Tap a door. The selected design follows into the quote form.</p></div><div class="belt"><div class="track" id="track"></div></div></section>
-<section><div class="wrap quote">
-  <div class="panel"><img id="selectedImg" src="img/door-01.jpg" alt="Selected door"><h2 id="selectedName">Design 01</h2><p class="sub">Measure width and height first. Steven can quote faster with the design, size and area in one message.</p></div>
-  <div class="panel"><h2>Request a quote</h2><label>Door type</label><select id="type"><option>Wooden door</option><option>Steel door</option><option>Double / grille door</option><option>Not sure, ask Steven</option></select><label>Area in JB</label><select id="area"><option>Mount Austin</option><option>Johor Bahru</option><option>Skudai</option><option>Tebrau</option><option>Other / ask Steven</option></select><label>Approx. size</label><input id="size" placeholder="e.g. 3ft x 7ft"><button id="send">Send WhatsApp enquiry</button></div>
-</div></section>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+:root{--gold:#e7c47c;--cream:#fff4df;--muted:#d8c7aa;--bg:#120d09}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,Arial,sans-serif;overflow-x:hidden;transition:background .8s}
+.badge{position:fixed;top:14px;right:14px;z-index:30;background:var(--gold);color:#1b1205;font-weight:900;font-size:12px;padding:7px 11px;border-radius:99px}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;padding:76px 18px 34px;overflow:hidden;background:radial-gradient(circle at 50% 18%,rgba(231,196,124,.28),transparent 34%),linear-gradient(180deg,#1c130b,#0d0906)}
+.hero:before{content:"SOAR";position:absolute;font-size:24vw;font-weight:900;letter-spacing:-.08em;color:rgba(255,244,223,.045);top:8%;left:50%;transform:translateX(-50%);white-space:nowrap}
+.hero-inner{position:relative;z-index:2;width:min(1060px,100%);display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}h1{font-size:clamp(44px,8vw,92px);line-height:.9;letter-spacing:-.055em;margin:12px 0 16px}.lead{color:var(--muted);font-size:18px;line-height:1.6;max-width:520px}.cta{display:inline-flex;margin-top:20px;background:var(--gold);color:#1b1205;text-decoration:none;font-weight:900;padding:15px 22px;border-radius:99px}
+.door-scene{position:relative;display:grid;place-items:center;perspective:1300px}.glow{position:absolute;width:78%;height:78%;background:radial-gradient(circle,rgba(231,196,124,.45),transparent 65%);filter:blur(22px)}
+.door-card{width:min(340px,78vw);aspect-ratio:3/5;border-radius:28px;overflow:hidden;border:1px solid rgba(231,196,124,.45);box-shadow:0 34px 90px rgba(0,0,0,.65);position:relative;transform-origin:left center;background:#21170f}.door-card img{width:100%;height:100%;object-fit:cover;display:block}.door-card:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-130%)}
+.mini{position:absolute;width:92px;height:140px;object-fit:cover;border-radius:16px;border:1px solid rgba(231,196,124,.35);box-shadow:0 18px 40px rgba(0,0,0,.45)}.mini.a{left:-8px;top:18%}.mini.b{right:-8px;bottom:14%}
+.belt{border-block:1px solid rgba(231,196,124,.25);overflow:hidden;background:rgba(255,255,255,.035);padding:16px 0}.track{display:flex;gap:14px;width:max-content}.thumb{width:150px;height:210px;border-radius:18px;overflow:hidden;border:1px solid rgba(231,196,124,.28);cursor:pointer;background:#1b130c}.thumb img{width:100%;height:170px;object-fit:cover;display:block}.thumb div{padding:9px;font-size:13px;font-weight:800}.thumb.active{outline:2px solid var(--gold)}
+section{padding:56px 18px}.wrap{max-width:1080px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:rgba(255,255,255,.05);border:1px solid rgba(231,196,124,.25);border-radius:26px;padding:22px}.panel img.main{width:100%;height:380px;object-fit:cover;border-radius:18px}h2{font-size:clamp(32px,5vw,56px);line-height:1;margin:0 0 12px;letter-spacing:-.04em}.sub{color:var(--muted);line-height:1.6}label{display:block;margin:14px 0 7px;color:var(--muted);font-size:14px}select,input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(231,196,124,.3);background:#120d09;color:var(--cream)}button{width:100%;margin-top:18px;border:0;border-radius:99px;padding:15px;background:var(--gold);font-weight:900;cursor:pointer}
+@media(max-width:760px){.hero{padding-top:64px}.hero-inner,.grid{grid-template-columns:1fr}.copy{text-align:center}.lead{margin:auto}.door-card{width:min(300px,80vw)}.mini{width:70px;height:106px}.mini.a{left:0}.mini.b{right:0}}
+</style></head><body>
+<div class="badge">MOTION DEMO V2</div>
+<header class="hero"><div class="hero-inner"><div class="copy"><div class="kicker">Soar Wooden & Steel Door</div><h1>Open the door. Feel the home.</h1><p class="lead">Scroll through door designs like a showroom, pick one, then send Steven one clean WhatsApp enquiry.</p><a class="cta" href="#quote">Pick a design</a></div><div class="door-scene"><div class="glow"></div><img class="mini a" src="img/door-02.jpg" alt=""><img class="mini b" src="img/door-05.jpg" alt=""><div class="door-card" id="doorCard"><img id="heroImg" src="img/hero.jpg" alt="Featured door"></div></div></div></header>
+<div class="belt"><div class="track" id="track"></div></div>
+<section id="quote"><div class="wrap grid"><div class="panel"><img class="main" id="selectedImg" src="img/hero.jpg" alt="Selected door"><h2 id="selectedName">Geometric timber door</h2><p class="sub">The selected design is carried into the WhatsApp message, so Steven knows exactly which door you mean.</p></div><div class="panel"><h2>Request a quote</h2><label>Door type</label><select id="type"><option>Wooden door</option><option>Steel door</option><option>Double / grille door</option><option>Not sure, ask Steven</option></select><label>Area in JB</label><select id="area"><option>Mount Austin</option><option>Johor Bahru</option><option>Skudai</option><option>Tebrau</option><option>Other / ask Steven</option></select><label>Approx. size</label><input id="size" placeholder="e.g. 3ft x 7ft"><button id="send">Send WhatsApp enquiry</button></div></div></section>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
-const designs=[1,2,3,4,5,6,7,8].map(n=>({name:'Design '+String(n).padStart(2,'0'),img:'img/door-0'+n+'.jpg'}));
-const track=document.getElementById('track');let selected=designs[0];
-function render(){track.innerHTML=[...designs,...designs].map((d,i)=>`<article class="card ${d===selected?'active':''}" data-i="${i%designs.length}"><img src="${d.img}" alt="${d.name}"><div>${d.name}<small>Tap to select</small></div></article>`).join('');document.querySelectorAll('.card').forEach(c=>c.onclick=()=>select(+c.dataset.i));}
-function select(i){selected=designs[i];document.getElementById('selectedImg').src=selected.img;document.getElementById('selectedName').textContent=selected.name;document.querySelector('#heroDoor img').src=selected.img;render();gsap.fromTo('#selectedImg',{scale:1.04,opacity:.65},{scale:1,opacity:1,duration:.5});}
-render();
-gsap.registerPlugin(ScrollTrigger);
-gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=700',scrub:true,pin:true}}).to('#heroDoor',{rotateY:-58,x:-18,duration:1,ease:'power2.out'}).to('#measure',{opacity:1,duration:.4},'-=.35').to('.copy h1',{y:-24,opacity:.92,duration:.5},0);
-gsap.to('#track',{xPercent:-50,duration:24,repeat:-1,ease:'none'});
-gsap.to('.door:after',{x:'120%',duration:2.6,repeat:-1,repeatDelay:2,ease:'power2.inOut'});
-document.getElementById('send').onclick=()=>{const msg=`Hi Steven, I am interested in ${selected.name}. Door type: ${type.value}. Area: ${area.value}. Approx size: ${size.value||'not measured yet'}. Please quote.`;open('https://wa.me/601111872375?text='+encodeURIComponent(msg),'_blank')};
-</script>
-</body>
-</html>
+const designs=[{name:'Geometric timber door',img:'img/hero.jpg',bg:'#171008'},{name:'Design 02',img:'img/door-02.jpg',bg:'#10131a'},{name:'Design 04',img:'img/door-04.jpg',bg:'#16100c'},{name:'Design 05',img:'img/door-05.jpg',bg:'#0f1712'},{name:'Design 06',img:'img/door-06.jpg',bg:'#1a0f14'},{name:'Design 07',img:'img/door-07.jpg',bg:'#12100a'},{name:'Design 08',img:'img/door-08.jpg',bg:'#0d1218'}];
+let selected=designs[0];const track=document.getElementById('track');
+function render(){track.innerHTML=[...designs,...designs].map((d,i)=>`<div class="thumb ${d===selected?'active':''}" data-i="${i%designs.length}"><img src="${d.img}" alt="${d.name}"><div>${d.name}</div></div>`).join('');document.querySelectorAll('.thumb').forEach(t=>t.onclick=()=>select(+t.dataset.i));}
+function select(i){selected=designs[i];document.body.style.background=selected.bg;heroImg.src=selected.img;selectedImg.src=selected.img;selectedName.textContent=selected.name;render();gsap.fromTo('#doorCard',{rotateY:-16,scale:.97},{rotateY:0,scale:1,duration:.7,ease:'power3.out'});gsap.fromTo('#selectedImg',{opacity:.55,scale:1.03},{opacity:1,scale:1,duration:.55});}
+render();gsap.registerPlugin(ScrollTrigger);
+gsap.from('.copy > *',{y:28,opacity:0,stagger:.1,duration:.8,ease:'power3.out'});
+gsap.fromTo('#doorCard',{rotateY:-24,y:18},{rotateY:0,y:0,duration:1.1,ease:'power3.out'});
+gsap.to('.mini.a',{y:-16,rotation:-3,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});gsap.to('.mini.b',{y:16,rotation:3,duration:3,yoyo:true,repeat:-1,ease:'sine.inOut'});
+gsap.to('#track',{xPercent:-50,duration:26,repeat:-1,ease:'none'});
+gsap.to('.door-card:after',{x:'130%',duration:2.4,repeat:-1,repeatDelay:2.2,ease:'power2.inOut'});
+gsap.to('#doorCard',{y:-18,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+send.onclick=()=>{const msg=`Hi Steven, I am interested in ${selected.name}. Door type: ${type.value}. Area: ${area.value}. Approx size: ${size.value||'not measured yet'}. Please quote.`;open('https://wa.me/601111872375?text='+encodeURIComponent(msg),'_blank')};
+</script></body></html>
