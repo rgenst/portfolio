@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KUKI · Layer Cake — Scroll. Stack. Celebrate.</title>
+<style>
+  :root{
+    --cream:#F7EEDC; --cream2:#F3E5CB; --ink:#3A2415; --ink-soft:#6B4A2F;
+    --berry:#A63A50; --choc:#4A2408; --card:#FFF9EC; --line:#E4D3B0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:"Avenir Next","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+  a{color:inherit}
+  .demo-ribbon{position:fixed;bottom:16px;left:16px;background:#C0392B;color:#fff;font-size:11px;letter-spacing:2px;padding:6px 12px;border-radius:999px;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;pointer-events:none}
+  header .brand{font-weight:900;font-size:26px;letter-spacing:4px;pointer-events:auto}
+  header .brand small{display:block;font-size:10px;letter-spacing:3px;color:var(--ink-soft);font-weight:600}
+  .lang{pointer-events:auto;display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--cream)}
+  .lang button{border:0;background:transparent;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+  .lang button.on{background:var(--ink);color:var(--cream)}
+  /* hero */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 20px 40px;position:relative}
+  .hero .kicker{font-size:13px;letter-spacing:5px;color:var(--berry);font-weight:800;text-transform:uppercase}
+  .hero h1{font-size:clamp(52px,11vw,124px);line-height:.95;font-weight:900;letter-spacing:-2px;margin:18px 0 8px}
+  .hero h1 em{font-style:normal;color:var(--berry)}
+  .hero p.sub{font-size:clamp(16px,2.6vw,22px);color:var(--ink-soft);max-width:560px;line-height:1.6}
+  .scroll-hint{margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-soft);font-size:13px;letter-spacing:2px}
+  .scroll-hint .arrow{width:26px;height:40px;border:2px solid var(--ink-soft);border-radius:14px;position:relative}
+  .scroll-hint .arrow::after{content:"";position:absolute;left:50%;top:7px;width:5px;height:9px;margin-left:-2.5px;border-radius:3px;background:var(--berry);animation:drop 1.6s ease-in-out infinite}
+  @keyframes drop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+  /* assembly */
+  .assemble{height:380vh;position:relative}
+  .stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-bottom:23vh}
+  .steps{position:absolute;left:22px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:14px}
+  .steps .st{opacity:.32;transition:opacity .3s;font-size:13px;font-weight:700;letter-spacing:1px}
+  .steps .st b{display:block;font-size:20px}
+  .steps .st.on{opacity:1;color:var(--berry)}
+  .steps .st.done{opacity:.65}
+  .layer-chip{display:none;position:absolute;right:16px;bottom:24vh;z-index:6;background:rgba(58,36,21,.85);color:#F7EEDC;font-size:12px;font-weight:700;letter-spacing:1px;padding:7px 13px;border-radius:999px}
+  .stack-wrap{will-change:transform}
+  .stack{width:min(560px,88vw);margin:0 auto;position:relative}
+  .layer{display:block;margin:0 auto;position:relative;will-change:transform,opacity;filter:drop-shadow(0 14px 18px rgba(74,36,8,.18))}
+  .layer.l4{width:96%;z-index:4}
+  .layer.l3{width:98%;margin-top:-70px;z-index:3}
+  .layer.l2{width:94%;margin-top:-100px;z-index:2}
+  .layer.l1{width:100%;margin-top:-70px;z-index:1}
+  .caption{position:absolute;left:0;right:0;bottom:7vh;text-align:center;z-index:5;pointer-events:none}
+  .caption .big{font-size:clamp(26px,5vw,44px);font-weight:900;line-height:1.2}
+  .caption .small{font-size:15px;color:var(--ink-soft);margin-top:6px}
+  .caption .cta{display:none;margin-top:18px;pointer-events:auto}
+  .caption.done .cta{display:inline-block}
+  .btn{display:inline-block;background:#25D366;color:#fff;font-weight:800;font-size:17px;padding:14px 30px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(37,211,102,.4)}
+  .btn.dark{background:var(--ink);box-shadow:0 8px 20px rgba(58,36,21,.35)}
+  .progress{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:4px;height:38vh;background:var(--line);border-radius:2px;overflow:hidden;z-index:5}
+  .progress i{display:block;width:100%;background:var(--berry);height:0%}
+  /* menu */
+  .menu{padding:90px 20px 30px;max-width:1060px;margin:0 auto}
+  .menu h2{font-size:clamp(30px,5vw,46px);font-weight:900;text-align:center}
+  .menu .sub{text-align:center;color:var(--ink-soft);margin:10px 0 40px;font-size:16px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 6px 24px rgba(74,36,8,.07)}
+  .card .tag{font-size:12px;letter-spacing:2px;color:var(--berry);font-weight:800}
+  .card h3{font-size:24px;margin:8px 0 6px}
+  .card p{color:var(--ink-soft);line-height:1.6;font-size:15px;min-height:48px}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+  .card .price{font-size:26px;font-weight:900}
+  .card .price small{font-size:13px;color:var(--ink-soft);font-weight:600}
+  .card .order{background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:10px 20px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none}
+  /* strip */
+  .strip{background:var(--choc);color:#F7EEDC;padding:64px 20px;text-align:center}
+  .strip h2{font-size:clamp(26px,4.5vw,40px);font-weight:900;line-height:1.3}
+  .strip p{opacity:.85;margin-top:12px;font-size:16px;line-height:1.7;max-width:640px;margin-left:auto;margin-right:auto}
+  footer{padding:34px 20px 44px;text-align:center;color:var(--ink-soft);font-size:13px;line-height:1.9}
+  footer b{color:var(--ink)}
+  @media (max-width:640px){
+    .steps{display:none}
+    .layer-chip{display:block}
+    .progress{right:12px}
+    .stack{width:min(520px,92vw)}
+  }
+</style>
+</head>
+<body>
+<div class="demo-ribbon">DEMO · 演示</div>
+<header>
+  <div class="brand">KUKI<small data-en="BAKED IN JOHOR BAHRU" data-zh="新山现烤蛋糕">新山现烤蛋糕</small></div>
+  <div class="lang">
+    <button id="btn-zh" class="on">中文</button>
+    <button id="btn-en">EN</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="kicker" data-en="Scroll-driven · Layer Cake" data-zh="滚动驱动 · 叠叠蛋糕">滚动驱动 · 叠叠蛋糕</div>
+  <h1>Scroll.<br>Stack.<br><em data-en="Celebrate." data-zh="庆祝。">庆祝。</em></h1>
+  <p class="sub" data-en="One cake. One scroll. Watch it build itself — layer by layer — right in front of you." data-zh="一个蛋糕，一次滑动。看着它在你面前一层一层自己叠起来。">一个蛋糕，一次滑动。看着它在你面前一层一层自己叠起来。</p>
+  <div class="scroll-hint"><div class="arrow"></div><span data-en="SCROLL DOWN" data-zh="往下滾">往下滾</span></div>
+</section>
+
+<section class="assemble" id="assemble">
+  <div class="stage">
+    <div class="steps" id="steps">
+      <div class="st" data-i="0"><b>01</b><span data-en="Chocolate sponge base" data-zh="巧克力海绵底">巧克力海绵底</span></div>
+      <div class="st" data-i="1"><b>02</b><span data-en="Vanilla cream" data-zh="香草奶油">香草奶油</span></div>
+      <div class="st" data-i="2"><b>03</b><span data-en="Strawberry sponge" data-zh="草莓海绵">草莓海绵</span></div>
+      <div class="st" data-i="3"><b>04</b><span data-en="Ganache &amp; cherry on top" data-zh="甘纳许 + 樱桃">甘纳许 + 樱桃</span></div>
+    </div>
+    <div class="layer-chip" id="layerChip"></div>
+    <div class="stack-wrap" id="stackWrap">
+      <div class="stack" id="stack">
+        <img class="layer l4" src="assets/layer-ganache-top.png" alt="ganache and cherry">
+        <img class="layer l3" src="assets/layer-strawberry.png" alt="strawberry sponge">
+        <img class="layer l2" src="assets/layer-cream.png" alt="vanilla cream">
+        <img class="layer l1" src="assets/layer-sponge-bottom.png" alt="chocolate sponge base">
+      </div>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="caption" id="caption">
+      <div class="big" id="capBig" data-en="Fresh out of the oven." data-zh="刚出炉，还冒着香气。">刚出炉，还冒着香气。</div>
+      <div class="small" id="capSmall" data-en="Keep scrolling — it builds itself." data-zh="继续往下滾，它自己叠起来。">继续往下滾，它自己叠起来。</div>
+      <a class="btn cta" href="https://wa.me/601137535820?text=Hi%20KUKI!%20I%20want%20to%20order%20the%20Chocolate%20Strawberry%20layer%20cake." data-en="Order on WhatsApp — RM68" data-zh="WhatsApp 下单 — RM68">WhatsApp 下单 — RM68</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu">
+  <h2 data-en="Pick your cake." data-zh="选你的蛋糕。">选你的蛋糕。</h2>
+  <p class="sub" data-en="Baked fresh to order. 6-inch whole cakes. Prices are demo placeholders." data-zh="接单现做，6 寸整个。价格为演示占位。">接单现做，6 寸整个。价格为演示占位。</p>
+  <div class="cards">
+    <div class="card">
+      <div class="tag">BESTSELLER · 招牌</div>
+      <h3 data-en="Chocolate Strawberry" data-zh="巧克力草莓">巧克力草莓</h3>
+      <p data-en="Chocolate sponge, vanilla cream, strawberry sponge, ganache and a cherry. The one in the animation." data-zh="巧克力海绵、香草奶油、草莓海绵、甘纳许加樱桃，就是上面动画里那个。">巧克力海绵、香草奶油、草莓海绵、甘纳许加樱桃，就是上面动画里那个。</p>
+      <div class="row"><div class="price">RM68 <small>/ <span data-en="6-inch" data-zh="6 寸">6 寸</span></small></div><a class="order" href="https://wa.me/601137535820?text=Hi%20KUKI!%20Chocolate%20Strawberry%20cake%20x1" data-en="Order" data-zh="下单">下单</a></div>
+    </div>
+    <div class="card">
+      <div class="tag">NEW · 新品</div>
+      <h3 data-en="Matcha Layer" data-zh="抹茶千层">抹茶千层</h3>
+      <p data-en="Matcha sponge, white chocolate cream, red bean in the middle. Less sweet, very matcha." data-zh="抹茶海绵、白巧克力奶油，中间夹红豆，不太甜，抹茶味很足。">抹茶海绵、白巧克力奶油，中间夹红豆，不太甜，抹茶味很足。</p>
+      <div class="row"><div class="price">RM78 <small>/ <span data-en="6-inch" data-zh="6 寸">6 寸</span></small></div><a class="order" href="https://wa.me/601137535820?text=Hi%20KUKI!%20Matcha%20Layer%20cake%20x1" data-en="Order" data-zh="下单">下单</a></div>
+    </div>
+    <div class="card">
+      <div class="tag">FRUITY · 果香</div>
+      <h3 data-en="Mango Cream" data-zh="芒果奶油">芒果奶油</h3>
+      <p data-en="Vanilla sponge, fresh mango, light cream. Best eaten cold, within the day." data-zh="香草海绵、新鲜芒果、轻奶油，冰着吃最好，当天吃完。">香草海绵、新鲜芒果、轻奶油，冰着吃最好，当天吃完。</p>
+      <div class="row"><div class="price">RM68 <small>/ <span data-en="6-inch" data-zh="6 寸">6 寸</span></small></div><a class="order" href="https://wa.me/601137535820?text=Hi%20KUKI!%20Mango%20Cream%20cake%20x1" data-en="Order" data-zh="下单">下单</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <h2 data-en="A great website doesn't just show the product.<br>It makes you crave it." data-zh="好网站不只是展示产品，<br>是让你看了就想吃。">好网站不只是展示产品，<br>是让你看了就想吃。</h2>
+  <p data-en="Scroll-driven animation: layered images, one timeline, zero video. The page you just scrolled is the whole idea." data-zh="滚动驱动动画：分层图片、一条时间轴、零视频。你刚滑过的这页，就是整个点子。">滚动驱动动画：分层图片、一条时间轴、零视频。你刚滑过的这页，就是整个点子。</p>
+  <p><a class="btn dark" href="https://wa.me/601137535820?text=Hi!%20I%20want%20a%20website%20like%20this%20for%20my%20shop." data-en="Want one like this? WhatsApp us" data-zh="想要一个这样的网站？WhatsApp 我们">想要一个这样的网站？WhatsApp 我们</a></p>
+</section>
+
+<footer>
+  <b>KUKI</b> · <span data-en="Demo concept site — fictional brand, demo prices, AI-generated images." data-zh="演示概念站——虚拟品牌、演示价格、AI 生成图片。">演示概念站——虚拟品牌、演示价格、AI 生成图片。</span><br>
+  <span data-en="Built by King Takumi · One-page websites, delivered in a day." data-zh="King Takumi 一夜搞定制作 · 一页网站，当天交货。">King Takumi 一夜搞定制作 · 一页网站，当天交货。</span><br>
+  <a href="../kuki-scroll-demo/" data-en="See the cookie version →" data-zh="还有曲奇版 →">还有曲奇版 →</a>
+</footer>
+
+<script>
+(function(){
+  var zh = true;
+  function setLang(toZh){
+    zh = toZh;
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      el.innerHTML = zh ? (el.getAttribute('data-zh') || el.getAttribute('data-en')) : el.getAttribute('data-en');
+    });
+    document.getElementById('btn-zh').classList.toggle('on', zh);
+    document.getElementById('btn-en').classList.toggle('on', !zh);
+    document.documentElement.lang = zh ? 'zh-CN' : 'en';
+    tick();
+  }
+  document.getElementById('btn-zh').addEventListener('click', function(){ setLang(true); });
+  document.getElementById('btn-en').addEventListener('click', function(){ setLang(false); });
+
+  var sec = document.getElementById('assemble');
+  var layers = ['.l1','.l2','.l3','.l4'].map(function(s){ return document.querySelector(s); });
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#steps .st'));
+  var bar = document.getElementById('bar');
+  var cap = document.getElementById('caption');
+  var capBig = document.getElementById('capBig');
+  var capSmall = document.getElementById('capSmall');
+  var chip = document.getElementById('layerChip');
+  var wrap = document.getElementById('stackWrap');
+  var stack = document.getElementById('stack');
+
+  var layerNames = [
+    ['Chocolate sponge base','巧克力海绵底'],
+    ['Vanilla cream','香草奶油'],
+    ['Strawberry sponge','草莓海绵'],
+    ['Ganache & cherry','甘纳许 + 樱桃']
+  ];
+  var finals = [
+    {big:['Fresh out of the oven.','刚出炉，还冒着香气。'], small:['Keep scrolling — it builds itself.','继续往下滾，它自己叠起来。']},
+    {big:['Chocolate sponge base.','巧克力海绵底，先铺好。'], small:['Dark, soft, baked this morning.','颜色深，口感松软，今早现烤。']},
+    {big:['Vanilla cream, thick.','香草奶油，厚厚一层。'], small:['Smooth, light, not too sweet.','顺滑轻盈，不会太甜。']},
+    {big:['Strawberry sponge.','草莓海绵，粉粉的。'], small:['Soft pink crumb, real strawberry.','粉色松软，真的草莓味。']},
+    {big:['Layer cake. Done.','叠叠蛋糕，完成。'], small:['Four layers. One cherry on top. RM68.','四层，顶上一颗樱桃，RM68。']}
+  ];
+  function easeOutBack(x){ var c1=1.70158, c3=c1+1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); }
+  function setCap(i){
+    var f = finals[i];
+    capBig.textContent = zh ? f.big[1] : f.big[0];
+    capSmall.textContent = zh ? f.small[1] : f.small[0];
+  }
+  function fit(){
+    var h = stack.offsetHeight;
+    var avail = window.innerHeight * 0.60;
+    var s = Math.min(1, avail / h);
+    wrap.style.transform = 'scale(' + s + ')';
+  }
+  function tick(){
+    var r = sec.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / total));
+    bar.style.height = (p * 100) + '%';
+    var active = 0;
+    layers.forEach(function(L, i){
+      var start = 0.04 + i * 0.21, dur = 0.17;
+      var lp = Math.min(1, Math.max(0, (p - start) / dur));
+      var e = easeOutBack(Math.min(1, lp));
+      var inv = 1 - lp;
+      L.style.opacity = lp;
+      L.style.transform = 'translateY(' + (inv * 150) + 'px) rotate(' + ((1 - e) * (i % 2 ? -4 : 4)) + 'deg) scale(' + (0.93 + 0.07 * e) + ')';
+      if (lp > 0.6) active = i + 1;
+    });
+    steps.forEach(function(s, i){
+      s.classList.toggle('on', i === active - 1 && active > 0);
+      s.classList.toggle('done', i < active - 1);
+    });
+    if (active > 0) {
+      chip.textContent = (zh ? '第 ' + active + ' / 4 层 · ' : 'Layer ' + active + ' / 4 · ') + (zh ? layerNames[active-1][1] : layerNames[active-1][0]);
+    } else {
+      chip.textContent = zh ? '往下滾，开始叠' : 'Scroll to start stacking';
+    }
+    setCap(active);
+    cap.classList.toggle('done', p > 0.93);
+    if (p > 0.93) { setCap(4); }
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(tick); }, {passive:true});
+  window.addEventListener('resize', function(){ fit(); tick(); });
+  window.addEventListener('load', function(){ fit(); tick(); });
+  fit(); tick();
+})();
+</script>
+</body>
+</html>
