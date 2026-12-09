@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KUKI · S'mores Cookie — Scroll. Stack. Crave.</title>
+<style>
+  :root{
+    --cream:#F7EEDC; --cream2:#F3E5CB; --ink:#3A2415; --ink-soft:#6B4A2F;
+    --caramel:#8A4B1F; --choc:#4A2408; --card:#FFF9EC; --line:#E4D3B0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:"Avenir Next","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+  a{color:inherit}
+  .demo-ribbon{position:fixed;bottom:16px;left:16px;background:#C0392B;color:#fff;font-size:11px;letter-spacing:2px;padding:6px 12px;border-radius:999px;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;pointer-events:none}
+  header .brand{font-weight:900;font-size:26px;letter-spacing:4px;pointer-events:auto}
+  header .brand small{display:block;font-size:10px;letter-spacing:3px;color:var(--ink-soft);font-weight:600}
+  .lang{pointer-events:auto;display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--cream)}
+  .lang button{border:0;background:transparent;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+  .lang button.on{background:var(--ink);color:var(--cream)}
+  /* hero */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 20px 40px;position:relative}
+  .hero .kicker{font-size:13px;letter-spacing:5px;color:var(--caramel);font-weight:800;text-transform:uppercase}
+  .hero h1{font-size:clamp(52px,11vw,124px);line-height:.95;font-weight:900;letter-spacing:-2px;margin:18px 0 8px}
+  .hero h1 em{font-style:normal;color:var(--caramel)}
+  .hero p.sub{font-size:clamp(16px,2.6vw,22px);color:var(--ink-soft);max-width:560px;line-height:1.6}
+  .scroll-hint{margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-soft);font-size:13px;letter-spacing:2px}
+  .scroll-hint .arrow{width:26px;height:40px;border:2px solid var(--ink-soft);border-radius:14px;position:relative}
+  .scroll-hint .arrow::after{content:"";position:absolute;left:50%;top:7px;width:5px;height:9px;margin-left:-2.5px;border-radius:3px;background:var(--caramel);animation:drop 1.6s ease-in-out infinite}
+  @keyframes drop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+  /* assembly */
+  .assemble{height:380vh;position:relative}
+  .stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-bottom:23vh}
+  .steps{position:absolute;left:22px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:14px}
+  .steps .st{opacity:.32;transition:opacity .3s;font-size:13px;font-weight:700;letter-spacing:1px}
+  .steps .st b{display:block;font-size:20px}
+  .steps .st.on{opacity:1;color:var(--caramel)}
+  .steps .st.done{opacity:.65}
+  .stack-wrap{will-change:transform}
+  .stack{width:min(560px,88vw);margin:0 auto;position:relative}
+  .layer{display:block;margin:0 auto;will-change:transform,opacity;filter:drop-shadow(0 14px 18px rgba(74,36,8,.18))}
+  .layer.l4{width:92%}
+  .layer.l3{width:70%;margin-top:-34px}
+  .layer.l2{width:86%;margin-top:-30px}
+  .layer.l1{width:100%;margin-top:-26px}
+  .caption{position:absolute;left:0;right:0;bottom:7vh;text-align:center;z-index:5;pointer-events:none}
+  .caption .big{font-size:clamp(26px,5vw,44px);font-weight:900;line-height:1.2}
+  .caption .small{font-size:15px;color:var(--ink-soft);margin-top:6px}
+  .caption .cta{display:none;margin-top:18px;pointer-events:auto}
+  .caption.done .cta{display:inline-block}
+  .btn{display:inline-block;background:#25D366;color:#fff;font-weight:800;font-size:17px;padding:14px 30px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(37,211,102,.4)}
+  .btn.dark{background:var(--ink);box-shadow:0 8px 20px rgba(58,36,21,.35)}
+  .progress{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:4px;height:38vh;background:var(--line);border-radius:2px;overflow:hidden;z-index:5}
+  .progress i{display:block;width:100%;background:var(--caramel);height:0%}
+  /* menu */
+  .menu{padding:90px 20px 30px;max-width:1060px;margin:0 auto}
+  .menu h2{font-size:clamp(30px,5vw,46px);font-weight:900;text-align:center}
+  .menu .sub{text-align:center;color:var(--ink-soft);margin:10px 0 40px;font-size:16px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 6px 24px rgba(74,36,8,.07)}
+  .card .tag{font-size:12px;letter-spacing:2px;color:var(--caramel);font-weight:800}
+  .card h3{font-size:24px;margin:8px 0 6px}
+  .card p{color:var(--ink-soft);line-height:1.6;font-size:15px;min-height:48px}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+  .card .price{font-size:26px;font-weight:900}
+  .card .price small{font-size:13px;color:var(--ink-soft);font-weight:600}
+  .card .order{background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:10px 20px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none}
+  /* story strip */
+  .strip{background:var(--choc);color:#F7EEDC;padding:64px 20px;text-align:center}
+  .strip h2{font-size:clamp(26px,4.5vw,40px);font-weight:900;line-height:1.3}
+  .strip p{opacity:.85;margin-top:12px;font-size:16px;line-height:1.7;max-width:640px;margin-left:auto;margin-right:auto}
+  footer{padding:34px 20px 44px;text-align:center;color:var(--ink-soft);font-size:13px;line-height:1.9}
+  footer b{color:var(--ink)}
+  @media (max-width:640px){
+    .steps{display:none}
+    .progress{right:12px}
+    .stack{width:min(520px,92vw)}
+  }
+</style>
+</head>
+<body>
+<div class="demo-ribbon">DEMO · 演示</div>
+<header>
+  <div class="brand">KUKI<small data-en="BAKED IN JOHOR BAHRU" data-zh="新山现烤曲奇">新山现烤曲奇</small></div>
+  <div class="lang">
+    <button id="btn-zh" class="on">中文</button>
+    <button id="btn-en">EN</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="kicker" data-en="Scroll-driven · S'mores Cookie" data-zh="滚动驱动 · S'mores 曲奇">滚动驱动 · S'mores 曲奇</div>
+  <h1>Scroll.<br>Stack.<br><em data-en="Crave." data-zh="想吃。">想吃。</em></h1>
+  <p class="sub" data-en="One cookie. One scroll. Watch it build itself — layer by layer — right in front of you." data-zh="一块曲奇，一次滑动。看着它在你面前一层一层自己叠起来。">一块曲奇，一次滑动。看着它在你面前一层一层自己叠起来。</p>
+  <div class="scroll-hint"><div class="arrow"></div><span data-en="SCROLL DOWN" data-zh="往下滾">往下滾</span></div>
+</section>
+
+<section class="assemble" id="assemble">
+  <div class="stage">
+    <div class="steps" id="steps">
+      <div class="st" data-i="0"><b>01</b><span data-en="Butter cookie base" data-zh="黄油曲奇底">黄油曲奇底</span></div>
+      <div class="st" data-i="1"><b>02</b><span data-en="Melted dark chocolate" data-zh="融化黑巧克力">融化黑巧克力</span></div>
+      <div class="st" data-i="2"><b>03</b><span data-en="Toasted marshmallow" data-zh="烤棉花糖">烤棉花糖</span></div>
+      <div class="st" data-i="3"><b>04</b><span data-en="Cookie on top" data-zh="盖上曲奇">盖上曲奇</span></div>
+    </div>
+    <div class="stack-wrap" id="stackWrap">
+      <div class="stack" id="stack">
+        <img class="layer l4" src="assets/layer-cookie-top.png" alt="cookie top">
+        <img class="layer l3" src="assets/layer-marshmallow.png" alt="marshmallow">
+        <img class="layer l2" src="assets/layer-chocolate.png" alt="chocolate">
+        <img class="layer l1" src="assets/layer-cookie-bottom.png" alt="cookie base">
+      </div>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="caption" id="caption">
+      <div class="big" id="capBig" data-en="Fresh out of the oven." data-zh="刚出炉，还冒着热气。">刚出炉，还冒着热气。</div>
+      <div class="small" id="capSmall" data-en="Keep scrolling — it builds itself." data-zh="继续往下滾，它自己叠起来。">继续往下滾，它自己叠起来。</div>
+      <a class="btn cta" href="https://wa.me/601137535820?text=Hi%20KUKI!%20I%20want%20to%20order%20the%20S'mores%20cookie." data-en="Order on WhatsApp — RM12" data-zh="WhatsApp 下单 — RM12">WhatsApp 下单 — RM12</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu">
+  <h2 data-en="Pick your stack." data-zh="选你的叠法。">选你的叠法。</h2>
+  <p class="sub" data-en="Baked fresh daily in small batches. Prices are demo placeholders." data-zh="每天小批量现烤。价格为演示占位。">每天小批量现烤。价格为演示占位。</p>
+  <div class="cards">
+    <div class="card">
+      <div class="tag">BESTSELLER · 招牌</div>
+      <h3 data-en="Classic S'mores" data-zh="经典 S'mores">经典 S'mores</h3>
+      <p data-en="Butter cookie, dark chocolate, toasted marshmallow. The one in the animation." data-zh="黄油曲奇、黑巧克力、烤棉花糖，就是上面动画里那块。">黄油曲奇、黑巧克力、烤棉花糖，就是上面动画里那块。</p>
+      <div class="row"><div class="price">RM12 <small>/ <span data-en="pc" data-zh="块">块</span></small></div><a class="order" href="https://wa.me/601137535820?text=Hi%20KUKI!%20Classic%20S'mores%20x1" data-en="Order" data-zh="下单">下单</a></div>
+    </div>
+    <div class="card">
+      <div class="tag">NEW · 新品</div>
+      <h3 data-en="Matcha Cloud" data-zh="抹茶云朵">抹茶云朵</h3>
+      <p data-en="Matcha cookie, white chocolate, cloud-soft marshmallow. Less sweet, very matcha." data-zh="抹茶曲奇、白巧克力、云朵棉花糖，不太甜，抹茶味很足。">抹茶曲奇、白巧克力、云朵棉花糖，不太甜，抹茶味很足。</p>
+      <div class="row"><div class="price">RM14 <small>/ <span data-en="pc" data-zh="块">块</span></small></div><a class="order" href="https://wa.me/601137535820?text=Hi%20KUKI!%20Matcha%20Cloud%20x1" data-en="Order" data-zh="下单">下单</a></div>
+    </div>
+    <div class="card">
+      <div class="tag">CRUNCHY · 香脆</div>
+      <h3 data-en="Peanut Butter Crunch" data-zh="花生脆脆">花生脆脆</h3>
+      <p data-en="Peanut butter cookie, chocolate chips, crushed peanuts on top." data-zh="花生酱曲奇、巧克力豆，表面撒满花生碎。">花生酱曲奇、巧克力豆，表面撒满花生碎。</p>
+      <div class="row"><div class="price">RM14 <small>/ <span data-en="pc" data-zh="块">块</span></small></div><a class="order" href="https://wa.me/601137535820?text=Hi%20KUKI!%20Peanut%20Butter%20Crunch%20x1" data-en="Order" data-zh="下单">下单</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <h2 data-en="A great website doesn't just show the product.<br>It makes you crave it." data-zh="好网站不只是展示产品，<br>是让你看了就想吃。">好网站不只是展示产品，<br>是让你看了就想吃。</h2>
+  <p data-en="Scroll-driven animation: layered images, one timeline, zero video. The page you just scrolled is the whole idea." data-zh="滚动驱动动画：分层图片、一条时间轴、零视频。你刚滑过的这页，就是整个点子。">滚动驱动动画：分层图片、一条时间轴、零视频。你刚滑过的这页，就是整个点子。</p>
+  <p><a class="btn dark" href="https://wa.me/601137535820?text=Hi!%20I%20want%20a%20website%20like%20this%20for%20my%20shop." data-en="Want one like this? WhatsApp us" data-zh="想要一个这样的网站？WhatsApp 我们">想要一个这样的网站？WhatsApp 我们</a></p>
+</section>
+
+<footer>
+  <b>KUKI</b> · <span data-en="Demo concept site — fictional brand, demo prices, AI-generated images." data-zh="演示概念站——虚拟品牌、演示价格、AI 生成图片。">演示概念站——虚拟品牌、演示价格、AI 生成图片。</span><br>
+  <span data-en="Built by King Takumi · One-page websites, delivered in a day." data-zh="King Takumi 一夜搞定制作 · 一页网站，当天交货。">King Takumi 一夜搞定制作 · 一页网站，当天交货。</span>
+</footer>
+
+<script>
+(function(){
+  var zh = true;
+  function setLang(toZh){
+    zh = toZh;
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      el.innerHTML = zh ? (el.getAttribute('data-zh') || el.getAttribute('data-en')) : el.getAttribute('data-en');
+    });
+    document.getElementById('btn-zh').classList.toggle('on', zh);
+    document.getElementById('btn-en').classList.toggle('on', !zh);
+    document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  }
+  document.getElementById('btn-zh').addEventListener('click', function(){ setLang(true); });
+  document.getElementById('btn-en').addEventListener('click', function(){ setLang(false); });
+
+  var sec = document.getElementById('assemble');
+  var layers = ['.l1','.l2','.l3','.l4'].map(function(s){ return document.querySelector(s); });
+  var steps = Array.prototype.slice.call(document.querySelectorAll('#steps .st'));
+  var bar = document.getElementById('bar');
+  var cap = document.getElementById('caption');
+  var capBig = document.getElementById('capBig');
+  var capSmall = document.getElementById('capSmall');
+  var wrap = document.getElementById('stackWrap');
+  var stack = document.getElementById('stack');
+
+  var finals = [
+    {big:['Fresh out of the oven.','刚出炉，还冒着热气。'], small:['Keep scrolling — it builds itself.','继续往下滾，它自己叠起来。']},
+    {big:['Butter cookie base.','黄油曲奇底，先铺好。'], small:['Warm, thick, straight from the tray.','刚出炉，厚实，带着黄油香。']},
+    {big:['Dark chocolate, melting.','黑巧克力，正在融化。'], small:['Glossy, slow, dripping over the edges.','亮亮的，慢慢往下淌。']},
+    {big:['Toasted marshmallow.','烤棉花糖，焦香。'], small:['Golden on top, cloud-soft inside.','表面金黄，里面像云一样软。']},
+    {big:["S'mores. Done.",'S\'mores，完成。'], small:['Four layers. One bite. RM12.','四层，一口，RM12。']}
+  ];
+  function setCap(i){
+    var f = finals[i];
+    capBig.textContent = zh ? f.big[1] : f.big[0];
+    capSmall.textContent = zh ? f.small[1] : f.small[0];
+  }
+  function fit(){
+    var h = stack.offsetHeight;
+    var avail = window.innerHeight * 0.60;
+    var s = Math.min(1, avail / h);
+    wrap.style.transform = 'scale(' + s + ')';
+  }
+  function tick(){
+    var r = sec.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / total));
+    bar.style.height = (p * 100) + '%';
+    var active = 0;
+    layers.forEach(function(L, i){
+      var start = 0.04 + i * 0.21, dur = 0.17;
+      var lp = Math.min(1, Math.max(0, (p - start) / dur));
+      var inv = 1 - lp;
+      L.style.opacity = lp;
+      L.style.transform = 'translateY(' + (inv * 150) + 'px) rotate(' + (inv * (i % 2 ? -4 : 4)) + 'deg) scale(' + (0.93 + 0.07 * lp) + ')';
+      if (lp > 0.6) active = i + 1;
+    });
+    steps.forEach(function(s, i){
+      s.classList.toggle('on', i === active - 1 && active > 0);
+      s.classList.toggle('done', i < active - 1);
+    });
+    setCap(active);
+    cap.classList.toggle('done', p > 0.93);
+    if (p > 0.93) { setCap(4); }
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(tick); }, {passive:true});
+  window.addEventListener('resize', function(){ fit(); tick(); });
+  window.addEventListener('load', function(){ fit(); tick(); });
+  fit(); tick();
+})();
+</script>
+</body>
+</html>
